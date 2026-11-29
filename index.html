@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flavor Fiesta | AD's Kitchen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --orange: #ff6b00;
+  --black: #0b0b0b;
+  --white: #ffffff;
+  --gray: #aaa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(10,10,10,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #282828;
+}
+
+.navbar {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Outfit';
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--orange);
+}
+
+.logo span {
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--orange);
+}
+
+.nav-btn {
+  background: var(--orange);
+  padding: 12px 22px;
+  border-radius: 30px;
+  color: black;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  background:
+  radial-gradient(circle at 80% 45%, #662500 0%, transparent 35%);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.tag {
+  color: var(--orange);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-family: 'Outfit';
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: .95;
+  margin: 25px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: var(--orange);
+}
+
+.hero p {
+  color: #bbb;
+  line-height: 1.9;
+  max-width: 500px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 40px;
+  background: var(--orange);
+  color: black;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #ff6b0055;
+}
+
+.btn-outline {
+  border: 1px solid var(--orange);
+  color: white;
+  background: transparent;
+}
+
+.hero-image {
+  position: relative;
+  perspective: 1000px;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 480px;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 40px;
+  border: 5px solid #242424;
+  box-shadow: 0 30px 80px #ff6b0030;
+  animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%,100% { transform: translateY(0) rotateY(-5deg); }
+  50% { transform: translateY(-15px) rotateY(5deg); }
+}
+
+/* SECTIONS */
+
+section {
+  padding: 100px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title small {
+  color: var(--orange);
+  letter-spacing: 4px;
+  font-weight: 800;
+}
+
+.section-title h2 {
+  font-family: 'Outfit';
+  font-size: clamp(35px, 5vw, 55px);
+  margin-top: 12px;
+}
+
+.section-title h2 span {
+  color: var(--orange);
+}
+
+/* FOOD GALLERY */
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.food-card {
+  background: #171717;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #303030;
+  transition: .4s;
+  transform-style: preserve-3d;
+}
+
+.food-card:hover {
+  transform: translateY(-12px) rotateX(3deg);
+  border-color: var(--orange);
+  box-shadow: 0 20px 40px #ff6b0020;
+}
+
+.food-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.food-card:hover img {
+  transform: scale(1.08);
+}
+
+.food-card h3 {
+  padding: 18px;
+  font-family: 'Outfit';
+  font-size: 21px;
+}
+
+/* MENU */
+
+.menu-section {
+  background: #151515;
+}
+
+.menu-box {
+  max-width: 850px;
+  margin: auto;
+  background: #202020;
+  padding: 35px;
+  border-radius: 25px;
+  border: 1px solid #333;
+}
+
+.menu-category {
+  color: var(--orange);
+  font-family: 'Outfit';
+  font-size: 23px;
+  margin: 25px 0 10px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px dashed #555;
+}
+
+.price {
+  color: var(--orange);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-grid img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 25px;
+}
+
+.about-text h2 {
+  font-family: 'Outfit';
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.about-text h2 span {
+  color: var(--orange);
+}
+
+.about-text p {
+  color: #aaa;
+  line-height: 1.9;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #151515;
+}
+
+.contact-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-info {
+  background: #202020;
+  padding: 30px;
+  border-radius: 25px;
+}
+
+.contact-info h3 {
+  font-family: 'Outfit';
+  font-size: 30px;
+  color: var(--orange);
+  margin-bottom: 25px;
+}
+
+.contact-info p {
+  margin: 18px 0;
+  color: #ddd;
+  line-height: 1.8;
+}
+
+.map {
+  width: 100%;
+  min-height: 350px;
+  border: 0;
+  border-radius: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 0;
+  text-align: center;
+  border-top: 1px solid #333;
+  color: #aaa;
+}
+
+footer span {
+  color: var(--orange);
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 65px;
+  height: 65px;
+  background: #20c96b;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 30px;
+  z-index: 999;
+  box-shadow: 0 5px 30px #20c96b55;
+  transition: .3s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.15);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-content,
+  .about-grid,
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 130px;
+  }
+
+  .hero-image img {
+    height: 320px;
+  }
+
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .food-card img {
+    height: 160px;
+  }
+
+  .food-card h3 {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .menu-box {
+    padding: 20px;
+  }
+
+  .about-text h2 {
+    font-size: 38px;
+  }
+}
+
+@media(max-width: 400px) {
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">FLAVOR <span>FIESTA.</span></div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#favorites">Favorites</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#menu" class="nav-btn">Explore Menu ↗</a>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <div class="reveal">
+      <div class="tag">AD'S KITCHEN PRESENTS</div>
+
+      <h1>FLAVOR<br><span>FIESTA.</span></h1>
+
+      <p>
+        Where Flavour Meets!
+        Enjoy delicious snacks, sandwiches,
+        momos, shakes and many more
+        amazing food items.
+      </p>
+
+      <div class="buttons">
+        <a href="#menu" class="btn">Explore Menu ↗</a>
+
+        <a href="#contact" class="btn btn-outline">
+          Find Us
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image reveal">
+      <img src="assets/hero.jpg" alt="Flavor Fiesta food">
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOD GALLERY -->
+
+<section id="favorites">
+  <div class="container">
+
+    <div class="section-title reveal">
+      <small>OUR SPECIALITIES</small>
+      <h2>POPULAR <span>FOODS.</span></h2>
+    </div>
+
+    <div class="food-grid">
+
+      <div class="food-card reveal">
+        <img src="assets/chola.jpg" alt="Chola Bhatura">
+        <h3>Chola Bhatura</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/momos.jpg" alt="Momos">
+        <h3>Momos</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/sandwich.jpg" alt="Sandwich">
+        <h3>Sandwiches</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/maggi.jpg" alt="Maggi">
+        <h3>Maggi</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/vadapav.jpg" alt="Vada Pav">
+        <h3>Vada Pav</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/bunmaska.jpg" alt="Bun Maska">
+        <h3>Bun Maska</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/tea.jpg" alt="Tea">
+        <h3>Tea</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/shakes.jpg" alt="Shakes">
+        <h3>Shakes</h3>
+      </div>
+
+      <div class="food-card reveal">
+        <img src="assets/coffee.jpg" alt="Cold Coffee">
+        <h3>Cold Coffee</h3>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+  <div class="container">
+
+    <div class="section-title reveal">
+      <small>WHAT'S COOKING?</small>
+      <h2>OUR <span>MENU.</span></h2>
+    </div>
+
+    <div class="menu-box reveal">
+
+      <h3 class="menu-category">Vada Pav</h3>
+
+      <div class="menu-item">
+        <span>Vada Pav (2 pcs)</span>
+        <span class="price">₹40</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Vada Pav (1 pc)</span>
+        <span class="price">₹25</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Cheese Vada Pav (2 pcs)</span>
+        <span class="price">₹60</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Cheese Vada Pav (1 pc)</span>
+        <span class="price">₹35</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Paneer Vada Pav (2 pcs)</span>
+        <span class="price">₹60</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Paneer Vada Pav (1 pc)</span>
+        <span class="price">₹35</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Paneer Cheese Vada Pav (2 pcs)</span>
+        <span class="price">₹80</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Paneer Cheese Vada Pav (1 pc)</span>
+        <span class="price">₹45</span>
+      </div>
+
+      <h3 class="menu-category">Sandwiches</h3>
+
+      <div class="menu-item">
+        <span>Veg Grilled Sandwich</span>
+        <span class="price">₹70</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Veg Cheese Grilled Sandwich</span>
+        <span class="price">₹90</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Paneer Grilled Sandwich</span>
+        <span class="price">₹110</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Paneer Cheese Grilled Sandwich</span>
+        <span class="price">₹120</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Corn Grilled Sandwich</span>
+        <span class="price">₹90</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Corn Cheese Grilled Sandwich</span>
+        <span class="price">₹100</span>
+      </div>
+
+      <div class="menu-item">
+        <span>Chocolate Grilled Sandwich</span>
+        <span class="price">₹80</span>
+      </div>
+
+      <p style="color:#aaa;margin-top:25px;font-size:12px">
+        Other food prices: Please contact the café.
+        Prices should be confirmed before ordering.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="reveal">
+      <img src="assets/sandwich.jpg" alt="Flavor Fiesta sandwich">
+    </div>
+
+    <div class="about-text reveal">
+      <div class="tag">ABOUT OUR CAFE</div>
+
+      <h2>WHERE FLAVOUR <span>MEETS.</span></h2>
+
+      <p>
+        Welcome to Flavor Fiesta Café,
+        AD's Kitchen.
+
+        A place for delicious food,
+        tasty snacks, refreshing shakes
+        and happy moments.
+
+        Come and enjoy your favourite food
+        with us!
+      </p>
+
+      <br>
+
+      <a href="#contact" class="btn">Visit Our Cafe ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-title reveal">
+      <small>VISIT US TODAY</small>
+      <h2>FIND <span>US.</span></h2>
+    </div>
+
+    <div class="contact-box">
+
+      <div class="contact-info reveal">
+
+        <h3>Flavor Fiesta Café</h3>
+
+        <p>
+          📍 Maharashtra Chowk, Hingna Road,
+          Opposite Datta Meghe Ayurvedic College,
+          Wanadongri, Nagpur,
+          Maharashtra 441110, India.
+        </p>
+
+        <p>📞 8928461074</p>
+
+        <p>📞 7387892899</p>
+
+        <p>📸 Instagram: @flavor_fiesta_ngp</p>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Flavor+Fiesta+Cafe+Wanadongri+Nagpur"
+          target="_blank"
+          class="btn">
+          Get Directions ↗
+        </a>
+
+      </div>
+
+      <iframe
+        class="map reveal"
+        src="https://maps.google.com/maps?q=Flavor%20Fiesta%20Cafe%2C%20Wanadongri%2C%20Nagpur&t=&z=15&output=embed"
+        loading="lazy"
+        title="Flavor Fiesta Cafe location">
+      </iframe>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+    <h2>FLAVOR <span>FIESTA.</span></h2>
+    <p>AD's Kitchen | Wanadongri, Nagpur</p>
+    <p>© <span id="year"></span> Flavor Fiesta Café</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+
+<a
+  class="whatsapp"
+  href="https://wa.me/918928461074?text=Hi%20Flavor%20Fiesta%2C%20I%20want%20to%20know%20about%20your%20menu."
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat on WhatsApp">
+  ☎
+</a>
+
+<script>
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// Current year
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// 3D mouse movement
+
+document.querySelectorAll(".food-card").forEach(card => {
+
+  card.addEventListener("mousemove", event => {
+
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    const rotateY = (x / rect.width - 0.5) * 8;
+    const rotateX = (0.5 - y / rect.height) * 8;
+
+    card.style.transform =
+      `translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
+
+});
+
+</script>
+
+</body>
+</html>
